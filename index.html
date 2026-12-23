@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vũ Như Quỳnh | Ấn Bản Văn Chương &amp; Hành Trình Số</title>
+
+    <!-- Google Fonts hỗ trợ tốt tiếng Việt: Cormorant Garamond (editorial cổ điển, thanh lịch) & Be Vietnam Pro (rõ nét, dễ đọc) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        /*
+        ==========================================================================
+           LACQUER CRIMSON, CHAMPAGNE GOLD & IVORY SILK - VŨ NHƯ QUỲNH (VNU-USSH)
+           Phong cách tạp chí văn chương ấn bản đặc biệt: kiêu kỳ vừa đủ,
+           tinh tế, chỉn chu và hài hòa với tà áo dài trắng trên phông đỏ son – vàng
+           kỷ niệm Khoa Văn học (1956–2026).
+        ==========================================================================
+        */
+        :root {
+            --bg-ivory: #FDFBF7;
+            --bg-silk: #F6EFE5;
+            --bg-cream: #F1E6D7;
+            --surface-white: #FFFFFF;
+
+            --crimson-pale: #F9EEF0;
+            --crimson-blush: #E7C8CD;
+            --crimson: #881F2D;
+            --crimson-bright: #A92D3E;
+            --crimson-dark: #4C161E;
+            --crimson-deep: #2A0B10;
+
+            --gold: #C2933D;
+            --gold-bright: #DFB96E;
+            --gold-pale: #F6E9CE;
+            --gold-text: #7D5512;
+
+            --indigo: #214066;
+            --indigo-soft: #ECF2F8;
+
+            --text-title: #241215;
+            --text-main: #3A272A;
+            --text-muted: #5F4A4E;
+
+            --line: rgba(76, 22, 30, 0.12);
+            --line-gold: rgba(194, 147, 61, 0.38);
+            --shadow-soft: 0 14px 34px rgba(42, 11, 16, 0.08);
+            --shadow-hover: 0 22px 48px rgba(76, 22, 30, 0.16);
+            --shadow-deep: 0 24px 52px rgba(42, 11, 16, 0.26);
+
+            --transition: all 0.38s cubic-bezier(0.22, 0.78, 0.24, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-ivory);
+            background-image:
+                radial-gradient(circle at 8% 10%, rgba(223, 185, 110, 0.24), transparent 36%),
+                radial-gradient(circle at 92% 14%, rgba(136, 31, 45, 0.09), transparent 34%),
+                radial-gradient(circle at 84% 82%, rgba(33, 64, 102, 0.06), transparent 38%),
+                radial-gradient(circle at 14% 78%, rgba(223, 185, 110, 0.14), transparent 38%),
+                linear-gradient(160deg, var(--bg-ivory) 0%, var(--bg-silk) 62%, var(--bg-ivory) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.78;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(76, 22, 30, 0.032) 1px, transparent 1px);
+            background-size: 26px 26px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* THANH TIẾN TRÌNH ĐỌC MẢNH ÁNH VÀNG – ĐỎ SON */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--crimson-dark), var(--crimson), var(--gold-bright), var(--crimson));
+            z-index: 10002;
+            transition: width 0.08s linear;
+        }
+
+        /* HỌA TIẾT THƯ PHÒNG & ÁNH SAO VÀNG LẤP LÁNH */
+        .decor {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+        .decor-pen { top: 96px; left: 1.8%; width: 82px; opacity: 0.28; animation: gentleSway 10s ease-in-out infinite alternate; }
+        .decor-book-open { top: 15%; right: 2%; width: 112px; opacity: 0.25; animation: floatSoft 12s ease-in-out infinite alternate; }
+        .decor-rosette { top: 47%; right: 2.2%; width: 70px; opacity: 0.28; animation: spinSlow 46s linear infinite; }
+        .decor-stack { bottom: 12%; left: 2%; width: 98px; opacity: 0.24; animation: floatSoft 14s ease-in-out infinite alternate-reverse; }
+        .decor-ribbon { bottom: 6%; right: 1.6%; width: 138px; opacity: 0.24; animation: gentleSway 13s ease-in-out infinite alternate-reverse; }
+
+        .sparkle {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            color: var(--gold);
+            font-size: 16px;
+            opacity: 0.42;
+            animation: twinkle 4.6s ease-in-out infinite alternate;
+        }
+        .sp-1 { top: 18%; left: 8%; animation-delay: 0s; font-size: 18px; }
+        .sp-2 { top: 34%; right: 7%; animation-delay: 1.3s; color: var(--crimson); opacity: 0.26; }
+        .sp-3 { top: 64%; left: 5%; animation-delay: 2.1s; font-size: 14px; }
+        .sp-4 { top: 76%; right: 9%; animation-delay: 0.8s; font-size: 20px; }
+        .sp-5 { top: 88%; left: 14%; animation-delay: 1.9s; color: var(--crimson); opacity: 0.24; }
+
+        @keyframes gentleSway {
+            0% { transform: rotate(-4deg) translateY(0); }
+            100% { transform: rotate(4deg) translateY(-8px); }
+        }
+        @keyframes floatSoft {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.16; transform: scale(0.8) rotate(0deg); }
+            100% { opacity: 0.68; transform: scale(1.18) rotate(18deg); }
+        }
+
+        /* HEADER KIỂU DẢI BĂNG KÍNH THANH LỊCH */
+        .header {
+            position: fixed;
+            top: 3px;
+            left: 0;
+            width: 100%;
+            min-height: 68px;
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 44px;
+            padding: 10px 22px;
+            z-index: 9999;
+            box-shadow: 0 4px 20px rgba(42, 11, 16, 0.05);
+            border-bottom: 1px solid rgba(194, 147, 61, 0.28);
+            transition: var(--transition);
+        }
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 26px rgba(42, 11, 16, 0.08);
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 25px;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--crimson-dark);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            border-right: 1px solid var(--crimson-blush);
+            padding-right: 28px;
+            margin-right: -8px;
+            white-space: nowrap;
+        }
+        .logo-seal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 31px;
+            height: 31px;
+            border-radius: 7px;
+            background: linear-gradient(145deg, var(--crimson-bright), var(--crimson-dark));
+            border: 1px solid var(--gold-bright);
+            color: var(--gold-pale);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: normal;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 10px rgba(76, 22, 30, 0.22);
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-links a {
+            font-size: 12.2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--text-muted);
+            text-decoration: none;
+            position: relative;
+            padding: 4px 0;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--crimson), var(--gold));
+            border-radius: 2px;
+            transition: width 0.28s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--crimson);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 118px 22px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HIỆU ỨNG ÁNH NHŨ VÀNG LƯỚT QUA (FOIL SHEEN) */
+        .sheen-surface {
+            position: relative;
+            overflow: hidden;
+        }
+        .sheen-surface::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(115deg, transparent 0%, rgba(255, 248, 228, 0.34) 50%, transparent 100%);
+            transform: skewX(-18deg);
+            transition: left 0.78s ease;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .sheen-surface:hover::before {
+            left: 145%;
+        }
+
+        /* =========================================
+           HERO SECTION - BÌA TẠP CHÍ VĂN CHƯƠNG
+        ========================================= */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 54px;
+            margin-bottom: 58px;
+        }
+
+        .hero-content { flex: 1.28; }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .hero-greeting {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 24px;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--crimson);
+        }
+        .hero-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--indigo);
+            background: var(--indigo-soft);
+            border: 1px solid rgba(33, 64, 102, 0.24);
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+        .hero-edition {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--gold-text);
+            background: var(--gold-pale);
+            border: 1px solid var(--line-gold);
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+
+        .hero-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 62px;
+            font-weight: 700;
+            color: var(--text-title);
+            line-height: 1.03;
+            letter-spacing: -0.4px;
+            margin-bottom: 10px;
+        }
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20.5px;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--gold-text);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hero-tagline::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold));
+        }
+
+        /* THẺ THÔNG TIN ĐỎ SON SƠN MÀI VIỀN VÀNG KÉP */
+        .info-card {
+            background: linear-gradient(148deg, var(--crimson-dark) 0%, var(--crimson-deep) 100%);
+            padding: 32px 34px 30px;
+            border-radius: 22px;
+            color: #FCF9F5;
+            box-shadow: var(--shadow-deep);
+            position: relative;
+            margin-bottom: 26px;
+            border: 1px solid rgba(223, 185, 110, 0.34);
+        }
+        .info-card-inner-frame {
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(223, 185, 110, 0.24);
+            border-radius: 14px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .info-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-pale), var(--gold-bright), var(--crimson-bright), var(--gold-bright));
+        }
+        .info-card-motif {
+            position: absolute;
+            top: -12px;
+            right: -14px;
+            width: 152px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 12px;
+            font-size: 14.3px;
+            font-weight: 500;
+            line-height: 1.52;
+            position: relative;
+            z-index: 2;
+        }
+        .info-row strong {
+            color: var(--gold-pale);
+            font-weight: 600;
+        }
+        .info-row span.icon {
+            background: rgba(223, 185, 110, 0.16);
+            border: 1px solid rgba(223, 185, 110, 0.36);
+            color: var(--gold-pale);
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-top: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 11.8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold-bright) 100%);
+            color: var(--crimson-deep);
+            border: 1.5px solid var(--gold-pale);
+            box-shadow: 0 8px 20px rgba(194, 147, 61, 0.28);
+        }
+        .btn-primary:hover {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(255, 255, 255, 0.22);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #FCF9F5;
+            border: 1.5px solid rgba(246, 233, 206, 0.56);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold-bright);
+            background: rgba(223, 185, 110, 0.16);
+            transform: translateY(-2px);
+        }
+
+        /* ĐOẠN TỰ SỰ CÓ CHỮ CÁI ĐẦU TO KIỂU SÁCH IN */
+        .hero-bio {
+            font-size: 14.8px;
+            color: var(--text-main);
+            text-align: justify;
+            padding: 16px 20px;
+            border-left: 3px solid var(--crimson);
+            background: rgba(255, 255, 255, 0.62);
+            border-radius: 0 16px 16px 0;
+        }
+        .hero-bio p { margin-bottom: 10px; }
+        .hero-bio p:last-child { margin-bottom: 0; }
+        .hero-bio p:first-child::first-letter {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--crimson);
+            float: left;
+            line-height: 0.82;
+            padding-right: 7px;
+            padding-top: 3px;
+        }
+
+        /* CỘT PHẢI: KHUNG VÒM BẢO TÀNG + CON DẤU XOAY + ĐỔI BÓNG TILT */
+        .hero-image-box {
+            flex: 0.96;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .portrait-stage {
+            position: relative;
+            width: 100%;
+            max-width: 374px;
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out;
+        }
+        .portrait-arch-back {
+            position: absolute;
+            top: 14px;
+            right: -14px;
+            bottom: -14px;
+            left: 14px;
+            border: 1.5px solid var(--gold);
+            border-radius: 200px 200px 26px 26px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.68;
+        }
+        .portrait-arch-dotted {
+            position: absolute;
+            inset: -11px;
+            border: 1px dashed rgba(136, 31, 45, 0.34);
+            border-radius: 210px 210px 30px 30px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-image-frame {
+            width: 100%;
+            aspect-ratio: 4 / 4.6;
+            overflow: hidden;
+            border-radius: 196px 196px 22px 22px;
+            box-shadow: var(--shadow-deep);
+            border: 7px solid #FFFFFF;
+            background: #EDE3DA;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 84% 50%;
+            transform: scale(1.45);
+            transform-origin: 50% 76%;
+            display: block;
+            transition: transform 0.65s ease;
+        }
+        .portrait-stage:hover .hero-image {
+            transform: scale(1.50);
+        }
+
+        /* Con dấu chữ xoay tròn sang trọng cạnh khung vòm */
+        .rotating-seal {
+            position: absolute;
+            bottom: -24px;
+            left: -26px;
+            width: 106px;
+            height: 106px;
+            z-index: 4;
+            border-radius: 50%;
+            background: var(--bg-ivory);
+            box-shadow: 0 10px 26px rgba(42, 11, 16, 0.16);
+            border: 1.5px solid var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .rotating-seal svg.seal-text {
+            width: 98px;
+            height: 98px;
+            animation: spinSlow 24s linear infinite;
+        }
+        .seal-center {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--crimson-bright), var(--crimson-dark));
+            color: var(--gold-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            box-shadow: inset 0 0 0 1px rgba(223, 185, 110, 0.45);
+        }
+
+        .portrait-chip {
+            position: absolute;
+            top: 22px;
+            right: -18px;
+            z-index: 4;
+            background: #FFFFFF;
+            color: var(--crimson-dark);
+            border: 1px solid var(--gold-bright);
+            box-shadow: 0 8px 20px rgba(42, 11, 16, 0.12);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 15px;
+            font-style: italic;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .portrait-chip .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--crimson);
+        }
+
+        /* =========================================
+           DẢI BĂNG CHỮ CHẠY KIỂU TẠP CHÍ
+        ========================================= */
+        .marquee-band {
+            width: 100%;
+            position: relative;
+            background: linear-gradient(90deg, var(--crimson-deep) 0%, var(--crimson-dark) 50%, var(--crimson-deep) 100%);
+            border-top: 1.5px solid var(--gold-bright);
+            border-bottom: 1.5px solid var(--gold-bright);
+            padding: 13px 0;
+            overflow: hidden;
+            margin-bottom: 58px;
+            box-shadow: 0 10px 26px rgba(42, 11, 16, 0.14);
+            z-index: 2;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-band:hover .marquee-track { animation-play-state: paused; }
+        .marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding-right: 28px;
+            white-space: nowrap;
+        }
+        .marquee-group span {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 19px;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--gold-pale);
+            letter-spacing: 0.4px;
+        }
+        .marquee-group .sep {
+            color: var(--gold-bright);
+            font-style: normal;
+            font-size: 13px;
+        }
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* =========================================
+           DẢI CHỈ SỐ + GHI CHÚ VĂN CHƯƠNG TƯƠNG TÁC
+        ========================================= */
+        .editorial-strip {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 24px;
+            margin-bottom: 78px;
+            align-items: stretch;
+        }
+        .stats-panel {
+            background: #FFFFFF;
+            border: 1px solid var(--line-gold);
+            border-radius: 22px;
+            padding: 26px 28px;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            align-items: center;
+            text-align: center;
+        }
+        .stat-box {
+            padding: 6px 8px;
+            position: relative;
+        }
+        .stat-box + .stat-box::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 16%;
+            bottom: 16%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--line-gold), transparent);
+        }
+        .stat-num {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 0.95;
+            color: var(--crimson);
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 12.2px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.38;
+        }
+
+        .epigraph-panel {
+            background: linear-gradient(145deg, var(--crimson-pale) 0%, #FFFFFF 100%);
+            border: 1px solid var(--crimson-blush);
+            border-radius: 22px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+        }
+        .epigraph-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .epigraph-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--gold-text);
+        }
+        .epigraph-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--line-gold);
+            color: var(--crimson-dark);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 11.4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .epigraph-btn:hover {
+            background: var(--crimson);
+            border-color: var(--crimson);
+            color: #FFFFFF;
+        }
+        .epigraph-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 20px;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--text-title);
+            line-height: 1.42;
+            transition: opacity 0.25s ease;
+        }
+
+        /* =========================================
+           TIÊU ĐỀ MỤC CHUNG
+        ========================================= */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-kicker {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--gold-text);
+            background: var(--gold-pale);
+            border: 1px solid var(--line-gold);
+            padding: 4px 15px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 46px;
+            color: var(--text-title);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .section-header p {
+            font-size: 14.8px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 8px;
+        }
+        .section-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 14px auto 0;
+            max-width: 220px;
+        }
+        .section-ornament span.bar {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .section-ornament span.diamond {
+            color: var(--crimson);
+            font-size: 12px;
+        }
+
+        /* =========================================
+           LƯỚI 6 CHƯƠNG THỰC HÀNH
+        ========================================= */
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+        .journey-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 32px 26px 26px;
+            border-radius: 22px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            border: 1px solid var(--line);
+            position: relative;
+        }
+        .journey-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold-bright));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .journey-card:hover,
+        .journey-card:focus-visible {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            background: #FFFFFF;
+            border-color: rgba(194, 147, 61, 0.48);
+            outline: none;
+        }
+        .journey-card:hover::after,
+        .journey-card:focus-visible::after {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .card-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 46px;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--crimson-blush);
+            line-height: 0.85;
+            transition: var(--transition);
+        }
+        .journey-card:hover .card-number {
+            color: var(--crimson);
+        }
+        .card-pill {
+            font-size: 10.6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--gold-text);
+            background: var(--gold-pale);
+            border: 1px solid var(--line-gold);
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--crimson-dark);
+            margin-bottom: 10px;
+            line-height: 1.22;
+        }
+        .card-desc {
+            font-size: 13.9px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            flex-grow: 1;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(194, 147, 61, 0.36);
+            position: relative;
+            z-index: 4;
+        }
+        .card-action {
+            font-size: 11.4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--crimson);
+            transition: var(--transition);
+        }
+        .journey-card:hover .card-action {
+            color: var(--gold-text);
+            letter-spacing: 1.6px;
+        }
+        .card-pdf-mini {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--crimson-pale);
+            color: var(--crimson);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+        .card-pdf-mini:hover {
+            background: var(--crimson);
+            color: #FFFFFF;
+            transform: translate(2px, -2px);
+        }
+
+        /* =========================================
+           MINH CHỨNG - TỦ LƯU TRỮ 3×2 SANG TRỌNG
+        ========================================= */
+        .evidence-section {
+            margin-top: 108px;
+        }
+        .evidence-frame {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.90), rgba(246, 239, 229, 0.86));
+            border: 1px solid var(--line-gold);
+            border-radius: 30px;
+            padding: 46px 40px 50px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+        .evidence-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+        .evi-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 22px;
+            background: #FFFFFF;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(42, 11, 16, 0.05);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid var(--line);
+        }
+        .evi-card:hover {
+            transform: translateY(-5px);
+            background: var(--crimson-pale);
+            border-color: var(--crimson);
+            box-shadow: var(--shadow-hover);
+        }
+        .evi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, var(--crimson-pale), var(--gold-pale));
+            color: var(--crimson);
+            border: 1px solid var(--line-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .evi-card:hover .evi-icon {
+            background: linear-gradient(145deg, var(--crimson-bright), var(--crimson-dark));
+            color: var(--gold-pale);
+            transform: scale(1.06) rotate(-3deg);
+        }
+        .evi-text {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .evi-week {
+            font-size: 10.6px;
+            font-weight: 700;
+            color: var(--gold-text);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+        .evi-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-title);
+            line-height: 1.22;
+        }
+        .evi-file {
+            font-size: 11.8px;
+            color: var(--text-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .evi-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--gold-pale);
+            color: var(--crimson-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .evi-card:hover .evi-arrow {
+            background: var(--crimson);
+            color: #FFFFFF;
+            transform: translate(2px, -2px);
+        }
+
+        /* =========================================
+           LỜI KẾT - TRANG BÌA CUỐI SÁCH IN ĐẶC BIỆT
+        ========================================= */
+        .conclusion-wrapper {
+            margin-top: 106px;
+            margin-bottom: 52px;
+            text-align: center;
+            background: linear-gradient(160deg, #FFFFFF 0%, #FDF8F0 100%);
+            padding: 66px 56px 56px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            border: 1px solid var(--line-gold);
+        }
+        .conclusion-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(194, 147, 61, 0.34);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+        .conclusion-wax-seal {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--crimson-bright), var(--crimson-dark));
+            border: 3px solid var(--bg-ivory);
+            box-shadow: 0 8px 22px rgba(76, 22, 30, 0.28), inset 0 0 0 1.5px rgba(223, 185, 110, 0.55);
+            color: var(--gold-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            z-index: 2;
+        }
+        .conclusion-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 40px;
+            color: var(--crimson-dark);
+            margin-bottom: 22px;
+            font-style: italic;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        .conclusion-content {
+            font-size: 15px;
+            color: var(--text-main);
+            line-height: 1.88;
+            max-width: 790px;
+            margin: 0 auto;
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+        }
+        .conclusion-content p { margin-bottom: 14px; }
+        .signature-block {
+            margin-top: 28px;
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .conclusion-sign {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 34px;
+            font-style: italic;
+            font-weight: 700;
+            color: var(--crimson);
+            line-height: 1.1;
+        }
+        .sign-flourish {
+            width: 170px;
+            height: 16px;
+            margin-top: 2px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 0 20px 44px;
+            font-size: 12.6px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* =========================================
+           MODAL CHI TIẾT
+        ========================================= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(42, 11, 16, 0.56);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 16px;
+        }
+        .modal-content {
+            background: #FFFFFF;
+            margin: 4% auto;
+            padding: 44px 48px;
+            border-radius: 26px;
+            width: 100%;
+            max-width: 720px;
+            box-shadow: 0 32px 68px rgba(42, 11, 16, 0.30);
+            position: relative;
+            animation: floatUpModal 0.34s cubic-bezier(0.22, 0.78, 0.24, 1);
+            max-height: 86vh;
+            overflow-y: auto;
+            border: 1.5px solid var(--gold-bright);
+            border-top: 6px solid var(--crimson);
+        }
+        @keyframes floatUpModal {
+            from { transform: translateY(24px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            width: 38px;
+            height: 38px;
+            background: var(--crimson-pale);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--crimson-dark);
+            cursor: pointer;
+            border: 1px solid var(--crimson-blush);
+            transition: var(--transition);
+        }
+        .close-btn:hover {
+            background: var(--crimson);
+            color: #FFFFFF;
+            transform: rotate(90deg);
+        }
+        .modal-subtitle {
+            font-size: 11.4px;
+            font-weight: 700;
+            color: var(--gold-text);
+            text-transform: uppercase;
+            letter-spacing: 1.7px;
+            margin-bottom: 6px;
+        }
+        .modal-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 22px;
+            line-height: 1.18;
+            padding-right: 40px;
+        }
+        .log-item {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 14px;
+            font-size: 14.4px;
+            color: var(--text-main);
+            font-weight: 500;
+            line-height: 1.74;
+            text-align: justify;
+        }
+        .log-item::before {
+            content: '✦';
+            position: absolute;
+            left: 1px;
+            top: 1px;
+            font-size: 12px;
+            color: var(--crimson);
+        }
+        .modal-footer {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--line-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .modal-file {
+            font-size: 12.2px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .modal-pdf-btn {
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+            color: #FCF9F5;
+            padding: 11px 24px;
+            border-radius: 999px;
+            font-size: 11.8px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            transition: var(--transition);
+            box-shadow: 0 8px 18px rgba(76, 22, 30, 0.22);
+        }
+        .modal-pdf-btn:hover {
+            background: linear-gradient(135deg, var(--gold), #9B6E22);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           RESPONSIVE & GIẢM CHUYỂN ĐỘNG
+        ========================================= */
+        @media (max-width: 960px) {
+            .header { gap: 10px; padding: 10px 14px; flex-direction: column; min-height: auto; }
+            .logo { border-right: none; padding-right: 0; margin-right: 0; font-size: 22px; }
+            .nav-links { gap: 16px; }
+            .nav-links a { font-size: 11.2px; letter-spacing: 1px; }
+            .container { padding-top: 120px; }
+            .hero-section { flex-direction: column-reverse; gap: 40px; margin-bottom: 48px; }
+            .hero-eyebrow, .hero-tagline { justify-content: center; }
+            .hero-tagline::before { display: none; }
+            .hero-name { font-size: 46px; text-align: center; }
+            .info-card { padding: 26px 22px; }
+            .hero-buttons { flex-direction: column; gap: 10px; }
+            .btn { justify-content: center; }
+            .hero-bio { border-radius: 14px; border-left: 3px solid var(--crimson); }
+            .portrait-stage { max-width: 300px; }
+            .portrait-chip { right: -6px; top: 14px; font-size: 13.5px; }
+            .rotating-seal { width: 88px; height: 88px; left: -12px; bottom: -20px; }
+            .rotating-seal svg.seal-text { width: 82px; height: 82px; }
+            .editorial-strip { grid-template-columns: 1fr; margin-bottom: 58px; }
+            .journey-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+            .evidence-frame { padding: 30px 20px 34px; }
+            .evidence-container { grid-template-columns: 1fr; }
+            .conclusion-wrapper { padding: 52px 24px 44px; margin-top: 84px; }
+            .modal-content { padding: 32px 20px; margin: 8% auto; }
+            .decor, .sparkle { opacity: 0.12; }
+            .decor-book-open, .decor-rosette { display: none; }
+        }
+        @media (max-width: 640px) {
+            .journey-grid { grid-template-columns: 1fr; }
+            .stats-panel { grid-template-columns: 1fr; gap: 18px; }
+            .stat-box + .stat-box::before {
+                left: 25%; right: 25%; top: -9px; bottom: auto; width: auto; height: 1px;
+                background: linear-gradient(90deg, transparent, var(--line-gold), transparent);
+            }
+            .section-header h2 { font-size: 38px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+            .marquee-track { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- HỌA TIẾT THƯ PHÒNG VĂN CHƯƠNG & ÁNH SAO VÀNG -->
+    <span class="sparkle sp-1" aria-hidden="true">✦</span>
+    <span class="sparkle sp-2" aria-hidden="true">✦</span>
+    <span class="sparkle sp-3" aria-hidden="true">✦</span>
+    <span class="sparkle sp-4" aria-hidden="true">✦</span>
+    <span class="sparkle sp-5" aria-hidden="true">✦</span>
+
+    <svg class="decor decor-pen" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M58 14L74 30L38 72L16 82L26 60L58 14Z" stroke="#881F2D" stroke-width="1.8" fill="rgba(255,255,255,0.58)" stroke-linejoin="round"/>
+        <line x1="16" y1="82" x2="40" y2="58" stroke="#881F2D" stroke-width="1.4"/>
+        <circle cx="43" cy="55" r="3" fill="#C2933D"/>
+        <path d="M10 92C26 98 48 92 70 96" stroke="#C2933D" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="decor decor-book-open" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M60 70C46 61 26 60 12 65V24C26 19 46 20 60 29C74 20 94 19 108 24V65C94 60 74 61 60 70Z" stroke="#881F2D" stroke-width="1.8" fill="rgba(255,255,255,0.58)" stroke-linejoin="round"/>
+        <line x1="60" y1="29" x2="60" y2="70" stroke="#C2933D" stroke-width="1.6"/>
+        <path d="M22 36H48M22 46H44M72 36H98M72 46H94" stroke="#214066" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="decor decor-rosette" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#881F2D" stroke-width="1.4" fill="rgba(136,31,45,0.10)">
+            <ellipse cx="40" cy="18" rx="6" ry="12"/>
+            <ellipse cx="40" cy="62" rx="6" ry="12"/>
+            <ellipse cx="18" cy="40" rx="12" ry="6"/>
+            <ellipse cx="62" cy="40" rx="12" ry="6"/>
+            <ellipse cx="24" cy="24" rx="6" ry="11" transform="rotate(-45 24 24)"/>
+            <ellipse cx="56" cy="56" rx="6" ry="11" transform="rotate(-45 56 56)"/>
+            <ellipse cx="56" cy="24" rx="6" ry="11" transform="rotate(45 56 24)"/>
+            <ellipse cx="24" cy="56" rx="6" ry="11" transform="rotate(45 24 56)"/>
+        </g>
+        <circle cx="40" cy="40" r="6" fill="#FDFBF7" stroke="#C2933D" stroke-width="1.8"/>
+    </svg>
+
+    <svg class="decor decor-stack" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="14" y="54" width="76" height="18" rx="3" stroke="#881F2D" stroke-width="1.7" fill="rgba(136,31,45,0.12)"/>
+        <rect x="24" y="36" width="58" height="18" rx="3" stroke="#214066" stroke-width="1.7" fill="rgba(33,64,102,0.10)"/>
+        <rect x="18" y="18" width="66" height="18" rx="3" stroke="#C2933D" stroke-width="1.6" fill="rgba(255,255,255,0.72)"/>
+        <path d="M68 18V46L73 41L78 46V18" fill="rgba(136,31,45,0.44)" stroke="#881F2D" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="decor decor-ribbon" viewBox="0 0 150 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 50C38 18 76 58 112 30C128 18 138 18 146 22" stroke="#C2933D" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M12 56C46 26 84 62 120 36" stroke="#881F2D" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+    </svg>
+
+    <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+    <header class="header" id="siteHeader">
+        <a href="#hero" class="logo">
+            <span class="logo-seal">Văn</span>
+            <span>Vũ Như Quỳnh</span>
+        </a>
+        <nav aria-label="Điều hướng chính">
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">Giới thiệu</a></li>
+                <li><a href="#projects">Nhật ký</a></li>
+                <li><a href="#evidence">Hành trang</a></li>
+                <li><a href="#conclusion">Lời kết</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container" style="padding-bottom: 0;">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-section fade-in">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="hero-greeting">Xin chào, mình là</span>
+                    <span class="hero-tag">Khoa Văn học • USSH</span>
+                    <span class="hero-edition">VNU1001</span>
+                </div>
+                <h1 class="hero-name">Vũ Như Quỳnh</h1>
+                <p class="hero-tagline">Chữ nghĩa làm gốc, công nghệ làm cánh</p>
+
+                <div class="info-card sheen-surface">
+                    <div class="info-card-inner-frame" aria-hidden="true"></div>
+                    <svg class="info-card-motif" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M60 88C46 78 26 76 12 82V26C26 20 46 22 60 32C74 22 94 20 108 26V82C94 76 74 78 60 88Z" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+                        <line x1="60" y1="32" x2="60" y2="88" stroke="#DFB96E" stroke-width="3"/>
+                    </svg>
+
+                    <div class="info-row">
+                        <span class="icon" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        </span>
+                        <span><strong>Mã SV:</strong> 25032826 &bull; <strong>Ngành:</strong> Văn học</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="icon" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1"/></svg>
+                        </span>
+                        <span>Trường ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="icon" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </span>
+                        <span><strong>Sở thích:</strong> Đọc sách, viết lách &amp; sáng tạo nội dung</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="icon" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </span>
+                        <span><strong>Định hướng:</strong> Trở thành giáo viên Ngữ văn</span>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary sheen-surface">Khám phá hành trình ⟶</a>
+                        <a href="#evidence" class="btn btn-outline">Tài liệu minh chứng</a>
+                    </div>
+                </div>
+
+                <div class="hero-bio">
+                    <p>Là người yêu văn chương, mình thích đọc sách, tìm hiểu các tác phẩm văn học, khám phá giá trị văn hóa và ngôn ngữ; đồng thời thích viết lách, sáng tạo nội dung và tìm hiểu những điều mới trong cuộc sống.</p>
+                    <p>Mình mong muốn trở thành một giáo viên Ngữ văn — không chỉ truyền đạt kiến thức mà còn gieo niềm yêu thích văn học để học sinh cảm nhận được cái hay, cái đẹp qua từng trang sách. Vì vậy, mình học Công nghệ số và ứng dụng AI để sau này biết thiết kế bài giảng, xây dựng học liệu và đổi mới cách dạy học gần gũi hơn.</p>
+                </div>
+            </div>
+
+            <div class="hero-image-box">
+                <div class="portrait-stage" id="portraitStage">
+                    <div class="portrait-arch-dotted" aria-hidden="true"></div>
+                    <div class="portrait-arch-back" aria-hidden="true"></div>
+                    <span class="portrait-chip"><span class="dot" aria-hidden="true"></span> Khoa Văn học</span>
+                    <div class="hero-image-frame">
+                        <img src="avatar.jpg" alt="Vũ Như Quỳnh - Sinh viên Khoa Văn học USSH" class="hero-image">
+                    </div>
+                    <div class="rotating-seal" aria-hidden="true">
+                        <svg class="seal-text" viewBox="0 0 100 100">
+                            <defs>
+                                <path id="sealCircle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
+                            </defs>
+                            <text fill="#4C161E" font-size="7.4" font-weight="700" letter-spacing="0.8" font-family="Be Vietnam Pro, sans-serif">
+                                <textPath href="#sealCircle" textLength="226" lengthAdjust="spacing">• VŨ NHƯ QUỲNH • VĂN HỌC • VNU-USSH </textPath>
+                            </text>
+                        </svg>
+                        <div class="seal-center">✦</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </div>
+
+        <!-- DẢI BĂNG TRÍCH DẪN CHẠY CHẬM KIỂU TẠP CHÍ -->
+        <div class="marquee-band" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span>Đọc sâu để hiểu người</span><span class="sep">✦</span>
+                    <span>Viết bằng tiếng nói riêng</span><span class="sep">✦</span>
+                    <span>Dùng AI minh bạch &amp; có trách nhiệm</span><span class="sep">✦</span>
+                    <span>Khoa Văn học • VNU-USSH</span><span class="sep">✦</span>
+                    <span>Ước mơ giáo viên Ngữ văn</span><span class="sep">✦</span>
+                </div>
+                <div class="marquee-group">
+                    <span>Đọc sâu để hiểu người</span><span class="sep">✦</span>
+                    <span>Viết bằng tiếng nói riêng</span><span class="sep">✦</span>
+                    <span>Dùng AI minh bạch &amp; có trách nhiệm</span><span class="sep">✦</span>
+                    <span>Khoa Văn học • VNU-USSH</span><span class="sep">✦</span>
+                    <span>Ước mơ giáo viên Ngữ văn</span><span class="sep">✦</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container" style="padding-top: 0;">
+
+        <!-- DẢI THỐNG KÊ & LỜI NHẮN NHỎ -->
+        <section class="editorial-strip fade-in" aria-label="Tổng quan hồ sơ">
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <div class="stat-num">06</div>
+                    <div class="stat-label">Tuần thực hành<br>công nghệ số</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">07</div>
+                    <div class="stat-label">Nguyên tắc AI<br>cá nhân</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">04</div>
+                    <div class="stat-label">Công cụ cộng tác<br>nhóm trực tuyến</div>
+                </div>
+            </div>
+
+            <div class="epigraph-panel">
+                <div class="epigraph-top">
+                    <span class="epigraph-label">✦ Một dòng ghi chú</span>
+                    <button type="button" class="epigraph-btn" id="nextNoteBtn">Lật trang ↻</button>
+                </div>
+                <p class="epigraph-text" id="epigraphText">“Công nghệ giúp sắp xếp bài giảng gọn gàng hơn, còn cảm xúc trước trang sách vẫn cần nhịp tim của người học.”</p>
+            </div>
+        </section>
+
+        <!-- NHẬT KÝ 6 TUẦN -->
+        <section id="projects">
+            <div class="section-header fade-in">
+                <span class="section-kicker">Mục lục 6 chương</span>
+                <h2>Trang viết Kỹ năng số</h2>
+                <p>Nhấn vào từng chương để xem chi tiết thực hiện, hoặc nhấn biểu tượng góc phải để mở thẳng báo cáo PDF.</p>
+                <div class="section-ornament" aria-hidden="true">
+                    <span class="bar"></span>
+                    <span class="diamond">◆</span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+
+            <div class="journey-grid">
+                <div class="journey-card sheen-surface fade-in" role="button" tabindex="0" onclick="openModal('w1')" onkeydown="handleCardKey(event, 'w1')">
+                    <div class="card-top">
+                        <div class="card-number">01</div>
+                        <span class="card-pill">Chương I • Tuần 1</span>
+                    </div>
+                    <h3 class="card-title">Quản lí tệp và thư mục</h3>
+                    <p class="card-desc">Thực hành tạo thư mục ThucHanh_VuNhu Quynh trong Documents, thao tác đổi tên GhiChu.txt, sao chép, di chuyển mục DiChuyen.txt và khôi phục từ Recycle Bin.</p>
+                    <div class="card-foot">
+                        <span class="card-action">Mở ra xem →</span>
+                        <a href="Tuan1_BaoCao.pdf" target="_blank" rel="noopener" class="card-pdf-mini" title="Mở Tuan1_BaoCao.pdf" aria-label="Mở báo cáo Tuần 1 PDF" onclick="event.stopPropagation()">↗</a>
+                    </div>
+                </div>
+
+                <div class="journey-card sheen-surface fade-in" role="button" tabindex="0" onclick="openModal('w2')" onkeydown="handleCardKey(event, 'w2')">
+                    <div class="card-top">
+                        <div class="card-number">02</div>
+                        <span class="card-pill">Chương II • Tuần 2</span>
+                    </div>
+                    <h3 class="card-title">Tổ chức &amp; sao lưu dữ liệu</h3>
+                    <p class="card-desc">Thiết kế cây thư mục DU_LIEU_CA_NHAN cho tài liệu ngành Văn học, quy tắc đặt tên chuẩn theo ngày – phiên bản và chiến lược sao lưu gần quy tắc 3-2-1.</p>
+                    <div class="card-foot">
+                        <span class="card-action">Mở ra xem →</span>
+                        <a href="Tuan2_BaoCao.pdf" target="_blank" rel="noopener" class="card-pdf-mini" title="Mở Tuan2_BaoCao.pdf" aria-label="Mở báo cáo Tuần 2 PDF" onclick="event.stopPropagation()">↗</a>
+                    </div>
+                </div>
+
+                <div class="journey-card sheen-surface fade-in" role="button" tabindex="0" onclick="openModal('w3')" onkeydown="handleCardKey(event, 'w3')">
+                    <div class="card-top">
+                        <div class="card-number">03</div>
+                        <span class="card-pill">Chương III • Tuần 3</span>
+                    </div>
+                    <h3 class="card-title">Thử nghiệm viết Prompt</h3>
+                    <p class="card-desc">So sánh 9 câu lệnh ở 3 cấp độ trên ChatGPT (tóm tắt quang hợp, giải thích hiệu ứng nhà kính, tạo đề 3 định luật Newton) và tổng hợp 8 nguyên tắc viết lệnh.</p>
+                    <div class="card-foot">
+                        <span class="card-action">Mở ra xem →</span>
+                        <a href="Tuan3_BaoCao.pdf" target="_blank" rel="noopener" class="card-pdf-mini" title="Mở Tuan3_BaoCao.pdf" aria-label="Mở báo cáo Tuần 3 PDF" onclick="event.stopPropagation()">↗</a>
+                    </div>
+                </div>
+
+                <div class="journey-card sheen-surface fade-in" role="button" tabindex="0" onclick="openModal('w4')" onkeydown="handleCardKey(event, 'w4')">
+                    <div class="card-top">
+                        <div class="card-number">04</div>
+                        <span class="card-pill">Chương IV • Tuần 4</span>
+                    </div>
+                    <h3 class="card-title">Sức sống trầu cau thời số</h3>
+                    <p class="card-desc">Hợp tác trực tuyến qua Trello, Google Docs, Google Drive và Google Meet; phụ trách đề xuất giải pháp bảo tồn văn hóa trầu cau (bookmark QR, workshop).</p>
+                    <div class="card-foot">
+                        <span class="card-action">Mở ra xem →</span>
+                        <a href="Tuan4_BaoCao.pdf" target="_blank" rel="noopener" class="card-pdf-mini" title="Mở Tuan4_BaoCao.pdf" aria-label="Mở báo cáo Tuần 4 PDF" onclick="event.stopPropagation()">↗</a>
+                    </div>
+                </div>
+
+                <div class="journey-card sheen-surface fade-in" role="button" tabindex="0" onclick="openModal('w5')" onkeydown="handleCardKey(event, 'w5')">
+                    <div class="card-top">
+                        <div class="card-number">05</div>
+                        <span class="card-pill">Chương V • Tuần 5</span>
+                    </div>
+                    <h3 class="card-title">Sáng tạo nội dung với AI</h3>
+                    <p class="card-desc">Xây dựng kế hoạch infographic A4 “Ứng dụng AI trong học tập của sinh viên” bằng ChatGPT (nội dung) và Google Gemini (prompt minh họa); ghi nhận bước Canva đang chờ hoàn thiện.</p>
+                    <div class="card-foot">
+                        <span class="card-action">Mở ra xem →</span>
+                        <a href="Tuan5_BaoCao.pdf" target="_blank" rel="noopener" class="card-pdf-mini" title="Mở Tuan5_BaoCao.pdf" aria-label="Mở báo cáo Tuần 5 PDF" onclick="event.stopPropagation()">↗</a>
+                    </div>
+                </div>
+
+                <div class="journey-card sheen-surface fade-in" role="button" tabindex="0" onclick="openModal('w6')" onkeydown="handleCardKey(event, 'w6')">
+                    <div class="card-top">
+                        <div class="card-number">06</div>
+                        <span class="card-pill">Chương VI • Tuần 6</span>
+                    </div>
+                    <h3 class="card-title">Truyện Kiều &amp; Đạo đức AI</h3>
+                    <p class="card-desc">Khảo sát Khung năng lực AI của USSH (6 miền năng lực), thử nghiệm 4 prompt cho bài luận nhân vật Thúy Kiều và xây dựng bộ 7 nguyên tắc cá nhân.</p>
+                    <div class="card-foot">
+                        <span class="card-action">Mở ra xem →</span>
+                        <a href="Tuan6_BaoCao.pdf" target="_blank" rel="noopener" class="card-pdf-mini" title="Mở Tuan6_BaoCao.pdf" aria-label="Mở báo cáo Tuần 6 PDF" onclick="event.stopPropagation()">↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KHO MINH CHỨNG -->
+        <section id="evidence" class="evidence-section fade-in">
+            <div class="evidence-frame">
+                <div class="section-header" style="margin-bottom: 28px;">
+                    <span class="section-kicker">Tủ lưu trữ báo cáo</span>
+                    <h2>Hành trang mang theo</h2>
+                    <p>Trọn bộ 6 báo cáo thực hành định dạng PDF — nhấn để mở xem trực tiếp.</p>
+                </div>
+
+                <div class="evidence-container">
+                    <a href="Tuan1_BaoCao.pdf" class="evi-card sheen-surface" target="_blank" rel="noopener">
+                        <div class="evi-icon" aria-hidden="true">
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <div class="evi-text">
+                            <span class="evi-week">Tuần 1</span>
+                            <span class="evi-name">Quản lí tệp &amp; thư mục</span>
+                            <span class="evi-file">Tuan1_BaoCao.pdf</span>
+                        </div>
+                        <span class="evi-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="Tuan2_BaoCao.pdf" class="evi-card sheen-surface" target="_blank" rel="noopener">
+                        <div class="evi-icon" aria-hidden="true">
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <div class="evi-text">
+                            <span class="evi-week">Tuần 2</span>
+                            <span class="evi-name">Tổ chức &amp; sao lưu dữ liệu</span>
+                            <span class="evi-file">Tuan2_BaoCao.pdf</span>
+                        </div>
+                        <span class="evi-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="Tuan3_BaoCao.pdf" class="evi-card sheen-surface" target="_blank" rel="noopener">
+                        <div class="evi-icon" aria-hidden="true">
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <div class="evi-text">
+                            <span class="evi-week">Tuần 3</span>
+                            <span class="evi-name">Kỹ năng viết Prompt</span>
+                            <span class="evi-file">Tuan3_BaoCao.pdf</span>
+                        </div>
+                        <span class="evi-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="Tuan4_BaoCao.pdf" class="evi-card sheen-surface" target="_blank" rel="noopener">
+                        <div class="evi-icon" aria-hidden="true">
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="evi-text">
+                            <span class="evi-week">Tuần 4</span>
+                            <span class="evi-name">Sức sống trầu cau</span>
+                            <span class="evi-file">Tuan4_BaoCao.pdf</span>
+                        </div>
+                        <span class="evi-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="Tuan5_BaoCao.pdf" class="evi-card sheen-surface" target="_blank" rel="noopener">
+                        <div class="evi-icon" aria-hidden="true">
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                        </div>
+                        <div class="evi-text">
+                            <span class="evi-week">Tuần 5</span>
+                            <span class="evi-name">Infographic AI học tập</span>
+                            <span class="evi-file">Tuan5_BaoCao.pdf</span>
+                        </div>
+                        <span class="evi-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="Tuan6_BaoCao.pdf" class="evi-card sheen-surface" target="_blank" rel="noopener">
+                        <div class="evi-icon" aria-hidden="true">
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div class="evi-text">
+                            <span class="evi-week">Tuần 6</span>
+                            <span class="evi-name">AI có trách nhiệm</span>
+                            <span class="evi-file">Tuan6_BaoCao.pdf</span>
+                        </div>
+                        <span class="evi-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LỜI KẾT -->
+        <section id="conclusion" class="conclusion-wrapper fade-in">
+            <div class="conclusion-wax-seal" aria-hidden="true">✦</div>
+            <h2 class="conclusion-title">Dòng lưu bút khép lại</h2>
+            <div class="conclusion-content">
+                <p>Môn học Nhập môn Công nghệ số và ứng dụng AI giúp mình thay đổi nhiều thói quen trong việc học: từ việc sắp xếp lại kho tài liệu ngành Văn học theo quy tắc rõ ràng, biết phân biệt giữa câu lệnh chung chung với prompt có bối cảnh cụ thể, cho đến cách cùng nhóm kết nối ý tưởng bảo tồn văn hóa trầu cau qua Trello, Google Docs, Google Drive và Google Meet.</p>
+
+                <p>Điều mình ghi nhớ nhất nằm ở bài thực hành cuối cùng khi dùng AI hỗ trợ lập dàn ý về nhân vật Thúy Kiều trong <em>Truyện Kiều</em>. AI có thể gợi ý hướng tiếp cận rất nhanh, nhưng với Văn học, công cụ không thay thế được việc tự đọc văn bản gốc, kiểm tra lại từng câu thơ, chú giải và lắng nghe rung động của riêng mình. Giữ 7 nguyên tắc liêm chính là cách để mình làm chủ công nghệ mà không đánh mất tiếng nói cá nhân.</p>
+
+                <p>Những kiến thức và trải nghiệm này sẽ là hành trang thiết thực để mình tiếp tục rèn luyện tại Khoa Văn học – Trường ĐH KHXH&amp;NV, hướng tới việc trở thành một giáo viên Ngữ văn biết kết hợp chiều sâu văn chương với phương pháp dạy học hiện đại trong tương lai.</p>
+            </div>
+            <div class="signature-block">
+                <p class="conclusion-sign">Vũ Như Quỳnh</p>
+                <svg class="sign-flourish" viewBox="0 0 180 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M8 10C46 16 86 2 126 10C144 14 160 11 172 6" stroke="#C2933D" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="90" cy="7.5" r="2.2" fill="#881F2D"/>
+                </svg>
+            </div>
+        </section>
+
+        <footer>
+            Vũ Như Quỳnh &bull; MSV: 25032826 &bull; Ngành Văn học &bull; Trường ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN
+        </footer>
+
+        </div>
+    </main>
+
+    <!-- MODAL POPUP -->
+    <div id="logModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="close-btn" type="button" aria-label="Đóng" onclick="closeModal()">✕</button>
+            <div class="modal-subtitle" id="modal-subtitle"></div>
+            <h3 class="modal-title" id="modal-title"></h3>
+            <div id="modal-logs"></div>
+            <div class="modal-footer">
+                <span class="modal-file" id="modal-file"></span>
+                <a id="modal-pdf-link" class="modal-pdf-btn" href="#" target="_blank" rel="noopener">Mở báo cáo PDF ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Thanh tiến trình đọc & hiệu ứng header khi cuộn
+        const progressEl = document.getElementById('readingProgress');
+        const siteHeader = document.getElementById('siteHeader');
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            progressEl.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+            siteHeader.classList.toggle('scrolled', window.scrollY > 36);
+        }, { passive: true });
+
+        // Đổi ghi chú ngắn cá nhân
+        const personalNotes = [
+            '“Công nghệ giúp sắp xếp bài giảng gọn gàng hơn, còn cảm xúc trước trang sách vẫn cần nhịp tim của người học.”',
+            '“Một câu prompt rõ ràng cũng giống một câu hỏi gợi mở hay trên lớp: đặt đúng hướng sẽ mở ra góc nhìn sâu hơn.”',
+            '“AI có thể đề xuất dàn ý trong vài giây, nhưng việc đọc kỹ nguyên tác và chọn từng dẫn chứng vẫn là phần không thể giao phó.”',
+            '“Mong ước nhỏ cho chặng đường phía trước: biến mỗi tiết Ngữ văn thành một buổi trò chuyện gần gũi và đáng nhớ.”'
+        ];
+        let noteIndex = 0;
+        const epigraphText = document.getElementById('epigraphText');
+        document.getElementById('nextNoteBtn').addEventListener('click', () => {
+            epigraphText.style.opacity = '0';
+            setTimeout(() => {
+                noteIndex = (noteIndex + 1) % personalNotes.length;
+                epigraphText.textContent = personalNotes[noteIndex];
+                epigraphText.style.opacity = '1';
+            }, 220);
+        });
+
+        // Hiệu ứng nghiêng nhẹ 3D cho khung chân dung trên máy tính
+        const portraitStage = document.getElementById('portraitStage');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (portraitStage && !prefersReduced && window.innerWidth > 960) {
+            portraitStage.addEventListener('mousemove', (e) => {
+                const rect = portraitStage.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                portraitStage.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 6}deg)`;
+            });
+            portraitStage.addEventListener('mouseleave', () => {
+                portraitStage.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+            });
+        }
+
+        // Cuộn mượt & cập nhật menu
+        const navLinks = document.querySelectorAll('.nav-links a');
+        document.querySelectorAll('.nav-links a, .hero-buttons a, .logo').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        navLinks.forEach(el => el.classList.remove('active'));
+                        const navLink = document.querySelector('.nav-links a[href="' + targetId + '"]');
+                        if (navLink) navLink.classList.add('active');
+                        window.scrollTo({ top: targetEl.offsetTop - 88, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        const observedSections = document.querySelectorAll('main section[id]');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = '#' + entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === id);
+                    });
+                }
+            });
+        }, { rootMargin: '-30% 0px -56% 0px' });
+        observedSections.forEach(sec => navObserver.observe(sec));
+
+        // Hiệu ứng hiện dần khi cuộn
+        const appearObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => appearObserver.observe(el));
+
+        // Dữ liệu chi tiết trích từ 6 báo cáo thực tế của Vũ Như Quỳnh
+        const logsData = {
+            w1: {
+                subtitle: 'Chương I • Tuần 1 • File Explorer',
+                title: 'Quản lí tệp và thư mục trên hệ điều hành',
+                file: 'Tuan1_BaoCao.pdf',
+                logs: [
+                    'Mở File Explorer (Windows + E), truy cập thư mục Documents và tạo thư mục gốc ThucHanh_VuNhu Quynh (17/10/2026).',
+                    'Tạo tệp văn bản GhiChu.txt (0 KB), dùng Rename đổi tên thành GhiChuQuanTrong.txt rồi khởi tạo thư mục con TaiLieu.',
+                    'Thực hiện Copy & Paste bản sao GhiChuQuanTrong.txt vào TaiLieu; tạo mục DiChuyen.txt và Cut & Paste sang TaiLieu.',
+                    'Thực hành xóa tạm GhiChuQuanTrong.txt vào Recycle Bin, xóa vĩnh viễn bằng tổ hợp Shift + Delete và chọn Restore trong Thùng rác để khôi phục tệp.'
+                ]
+            },
+            w2: {
+                subtitle: 'Chương II • Tuần 2 • Quản lý dữ liệu cá nhân',
+                title: 'Tổ chức, quản lý và sao lưu dữ liệu cá nhân',
+                file: 'Tuan2_BaoCao.pdf',
+                logs: [
+                    'Đánh giá tình trạng lưu trữ giả định cho 4 nhóm dữ liệu (tài liệu học tập ngành Văn học, hình ảnh, video, tài liệu cá nhân).',
+                    'Thiết kế cây thư mục DU_LIEU_CA_NHAN gồm 01_HOC_TAP (Nam 2026 2027 / Van Hoc / Nhap_Mon_Cong_Nghe_So_AI), 02_HINH_ANH, 03_VIDEO và 04_TAI_LIEU_CA_NHAN.',
+                    'Áp dụng quy tắc đặt tên tệp YYYY-MM-DD_MonHoc_LoaiTaiLieu_NoiDung_v01.ext và quy trình 6 bước kiểm kê, phân loại, chuẩn hóa, lọc trùng lặp.',
+                    'Đề xuất chiến lược sao lưu gần quy tắc 3-2-1 kết hợp ổ cứng ngoài và lưu trữ đám mây (Google Drive / OneDrive) theo lịch ngày – tuần – tháng.'
+                ]
+            },
+            w3: {
+                subtitle: 'Chương III • Tuần 3 • Kỹ năng Prompting',
+                title: 'Thử nghiệm và so sánh hiệu quả các Prompt',
+                file: 'Tuan3_BaoCao.pdf',
+                logs: [
+                    'Chạy thử nghiệm 3 cấp độ (cơ bản, cải tiến, nâng cao) trên ChatGPT cho 3 tác vụ: tóm tắt bài đọc (quang hợp ở thực vật), giải thích khái niệm khó (hiệu ứng nhà kính) và tạo bộ 10 câu ôn tập (ba định luật Newton).',
+                    'Đánh giá định tính theo 4 tiêu chí: đúng trọng tâm, đầy đủ, dễ đọc và dễ dùng để học; phân tích 5 yếu tố làm prompt nâng cao rõ ràng hơn (mục tiêu, cấu trúc, vai trò, few-shot, tự kiểm tra).',
+                    'Đúc kết 8 nguyên tắc và mẹo viết prompt hiệu quả, lưu ý chọn mức chi tiết vừa đủ và luôn đối chiếu sách giáo khoa/tài liệu gốc.'
+                ]
+            },
+            w4: {
+                subtitle: 'Chương IV • Tuần 4 • Hợp tác trực tuyến',
+                title: 'Dự án “Sức sống trầu cau trong kỷ nguyên số”',
+                file: 'Tuan4_BaoCao.pdf',
+                logs: [
+                    'Phụ trách mục 4: “Đề xuất giải pháp bảo tồn và phát huy giá trị văn hóa trầu cau trong kỷ nguyên số” (truyền thông mạng xã hội, poster/postcard/bookmark QR, chiến dịch “Chuyện Miếng Trầu”, workshop “Têm trầu hiện đại” và số hóa tư liệu).',
+                    'Phối hợp 4 công cụ: Trello (Cần làm – Đang thực hiện – Chờ duyệt – Hoàn thành kèm checklist), Google Docs (soạn và góp ý chung), Google Drive (thư mục “Dự án nhóm – Sức sống trầu cau” gồm 4 thư mục con) và Google Meet (họp thống nhất ý tưởng).',
+                    'Phân tích 3 nhóm khó khăn (quản lý tiến độ Trello, trùng lặp Docs / phân quyền Drive, lịch họp & điều phối Meet) kèm hướng giải quyết cụ thể.'
+                ]
+            },
+            w5: {
+                subtitle: 'Chương V • Tuần 5 • AI tạo sinh hỗ trợ nội dung',
+                title: 'Dự án infographic “Ứng dụng AI trong học tập”',
+                file: 'Tuan5_BaoCao.pdf',
+                logs: [
+                    'Xây dựng cấu trúc infographic A4 dọc tông xanh – vàng với 4 nhóm ứng dụng (tìm kiếm & tổng hợp, viết & diễn đạt, ngoại ngữ, thiết kế & thuyết trình) và thông điệp sử dụng có trách nhiệm.',
+                    'ChatGPT: tạo dàn ý, rút gọn mô tả và chỉnh sửa giọng văn dễ hiểu cho sinh viên; Google Gemini: viết prompt tiếng Anh tạo hình minh họa vector phẳng không chữ để dàn chữ tiếng Việt riêng.',
+                    'Phần Canva AI chưa kết nối trong phiên làm việc nên đã ghi nhận rõ cần thực hiện trực tiếp và chụp minh chứng trước khi nộp; phân tích 5 vấn đề đạo đức (chính xác, bản quyền, minh bạch, riêng tư, liêm chính).'
+                ]
+            },
+            w6: {
+                subtitle: 'Chương VI • Tuần 6 • Liêm chính học thuật',
+                title: 'Truyện Kiều & Sử dụng AI có trách nhiệm tại USSH',
+                file: 'Tuan6_BaoCao.pdf',
+                logs: [
+                    'Khảo sát “Quy định về Khung năng lực AI dành cho người học” của Trường ĐH KHXH&NV – ĐHQGHN (2 nhóm lớn, 6 miền năng lực AI qua 4 cấp độ: thành thạo, thông thạo, chuyên sâu, làm chủ).',
+                    'Thực hành 4 prompt với ChatGPT (OpenAI, 2026) cho bài luận “Phân tích bi kịch và khát vọng sống của nhân vật Thúy Kiều trong Truyện Kiều” (gợi ý 3 hướng tiếp cận, dàn ý, rà soát logic và đoạn mở đầu mẫu 120–150 từ).',
+                    'Tự biên tập, đối chiếu văn bản gốc Truyện Kiều (không dùng AI làm nguồn tài liệu tham khảo), kèm Tuyên bố minh bạch AI và bộ 7 nguyên tắc cá nhân.'
+                ]
+            }
+        };
+
+        const modal = document.getElementById('logModal');
+
+        function openModal(weekKey) {
+            const data = logsData[weekKey];
+            if (!data) return;
+            document.getElementById('modal-subtitle').textContent = data.subtitle;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-file').textContent = 'Tệp báo cáo: ' + data.file;
+            document.getElementById('modal-pdf-link').href = data.file;
+
+            const logsContainer = document.getElementById('modal-logs');
+            logsContainer.innerHTML = '';
+            data.logs.forEach(log => {
+                const div = document.createElement('div');
+                div.className = 'log-item';
+                div.textContent = log;
+                logsContainer.appendChild(div);
+            });
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleCardKey(event, weekKey) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openModal(weekKey);
+            }
+        }
+
+        window.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.style.display === 'block') closeModal(); });
+    </script>
+</body>
+</html>
